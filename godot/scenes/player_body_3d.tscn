@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://drh03cwkf2kmr"]
 
 [ext_resource type="Script" uid="uid://bnyfefkyrdodo" path="res://scripts/player_body_3d.gd" id="1_8hnca"]
+[ext_resource type="Script" uid="uid://c105xfjkon38l" path="res://scripts/camera_spring_arm_3d.gd" id="2_dkmyl"]
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_pxnnn"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pxnnn"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_dkmyl"]
 
 [node name="PlayerBody3D" type="CharacterBody3D" unique_id=107415529]
 script = ExtResource("1_8hnca")
@@ -14,3 +17,12 @@ mesh = SubResource("CapsuleMesh_pxnnn")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1787862603]
 shape = SubResource("CapsuleShape3D_pxnnn")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="." unique_id=477526090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5237653, 0)
+shape = SubResource("SphereShape3D_dkmyl")
+spring_length = 5.0
+script = ExtResource("2_dkmyl")
+
+[node name="Camera3D" type="Camera3D" parent="SpringArm3D" unique_id=811500313]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 7.2057743)
