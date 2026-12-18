@@ -36,7 +36,6 @@ shadow_enabled = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1879406, 1.9476591, -2.104072)
 accel_time = 0.25
 decel_time = 0.1
-jump_cooldown = 1.25
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1352627290]
 

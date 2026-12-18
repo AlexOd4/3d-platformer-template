@@ -2,10 +2,12 @@
 class_name MovableBody3D extends CharacterBody3D
 
 @export var character_name: StringName = &"None"
+@export_range(0.1, 10.0) var mass: float = 1.0
 @export_group("movement")
 @export var max_velocity: float = 10.0
 @export_range(0.1, 5.0) var accel_time: float = 2.0
 @export_range(0.1, 5.0) var decel_time: float = 2.0
+@export var fordward_reference: Node3D
 @onready var accel_velocity: float = max_velocity / accel_time
 @onready var decel_velocity: float = max_velocity / decel_time
 @export_subgroup("Jump", "jump_")
@@ -22,21 +24,22 @@ var direction: Vector2
 var speed: float
 var jumping: bool
 var can_jump: bool = true 
-var current_attack: AttackResource
+var current_athjktack: AttackResource
 
 func _physics_process(delta: float) -> void:
 	if self.is_on_floor():
 		jump_left = jump_max
 		can_jump = true #this is useful on jump on cooldown
 	else:
-		velocity.y += get_gravity().y * delta
-
+		velocity.y += get_gravity().y * mass * delta
+	print("Jumping: %s\nJump left %s\nCan Jump: %s\n---" % [jumping, jump_left, can_jump])
 	if jumping and jump_left and can_jump:
 		velocity.y = jump_velocities[jump_max - jump_left]
 		jump_left -= 1
 		wait_jump_cooldown()
 	
 	if direction:
+		direction = direction.rotated(-fordward_reference.global_rotation.y)
 		speed = clampf(speed + accel_velocity * delta, 0.0, max_velocity)
 		velocity.x = direction.x * speed
 		velocity.z = direction.y * speed
