@@ -34,8 +34,9 @@ shadow_enabled = true
 
 [node name="PlayerBody3D" parent="." unique_id=107415529 instance=ExtResource("1_sr87j")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.1879406, 1.9476591, -2.104072)
+mass = 2.955
 accel_time = 0.25
-decel_time = 0.1
+decel_time = 0.25
 
 [node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1352627290]
 
@@ -44,3 +45,13 @@ shape = SubResource("WorldBoundaryShape3D_pxnnn")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D" unique_id=95313434]
 mesh = SubResource("PlaneMesh_pxnnn")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="." unique_id=1591950540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6416016, -0.15751648, -1.9418945)
+use_collision = true
+size = Vector3(4.283203, 1.4065247, 4.883789)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="." unique_id=50687970]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.6416016, 0.048713684, -1.9418945)
+use_collision = true
+size = Vector3(4.283203, 1.818985, 4.883789)

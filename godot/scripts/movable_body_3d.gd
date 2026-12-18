@@ -13,7 +13,8 @@ class_name MovableBody3D extends CharacterBody3D
 @export_subgroup("Jump", "jump_")
 @export var jump_velocities: PackedFloat32Array = [8.0, 6.0]
 @export var jump_cooldown: float = 0.25
-@export var jump_on_cooldown: bool 
+@export var jump_on_cooldown: bool
+@export var jump_air_control: float = 0.5
 @onready var jump_max: int = jump_velocities.size()
 @onready var jump_left: int = jump_max
 @export_group("Attacks")
@@ -25,28 +26,34 @@ var speed: float
 var jumping: bool
 var can_jump: bool = true 
 var current_athjktack: AttackResource
+var jump_control: float = 1.0
 
 func _physics_process(delta: float) -> void:
 	if self.is_on_floor():
 		jump_left = jump_max
 		can_jump = true #this is useful on jump on cooldown
+		jump_control = 1.0
 	else:
 		velocity.y += get_gravity().y * mass * delta
-	print("Jumping: %s\nJump left %s\nCan Jump: %s\n---" % [jumping, jump_left, can_jump])
+		jump_control = jump_air_control
 	if jumping and jump_left and can_jump:
 		velocity.y = jump_velocities[jump_max - jump_left]
 		jump_left -= 1
 		wait_jump_cooldown()
 	
-	if direction:
-		direction = direction.rotated(-fordward_reference.global_rotation.y)
+	if direction and not self.is_on_floor():
+		velocity.x = move_toward(velocity.x, 0.0, .2 * delta)
+		velocity.z = move_toward(velocity.z, 0.0, .2 * delta)
+	elif direction:
+		direction = direction.rotated(-fordward_reference.global_rotation.y).normalized()
 		speed = clampf(speed + accel_velocity * delta, 0.0, max_velocity)
 		velocity.x = direction.x * speed
 		velocity.z = direction.y * speed
-	else:
-		speed = 0
-		velocity.x = move_toward(velocity.x, 0, decel_velocity * delta)
-		velocity.z = move_toward(velocity.z, 0, decel_velocity * delta)
+	elif not direction and self.is_on_floor():
+		speed = 0.0
+		velocity.x = move_toward(velocity.x, 0.0, decel_velocity * delta)
+		velocity.z = move_toward(velocity.z, 0.0, decel_velocity * delta)
+	
 	move_and_slide()
 
 func wait_jump_cooldown() -> void:
