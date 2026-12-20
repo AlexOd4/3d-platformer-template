@@ -21,7 +21,11 @@ class_name MovableBody3D extends CharacterBody3D
 @export var attacks: Array[AttackResource]
 @onready var has_attacks: bool = attacks.size()
 
-var direction: Vector2
+var lock_direction: bool
+var direction: Vector2:
+	set(value):
+		if lock_direction: return
+		direction = value
 var speed: float
 var jumping: bool
 var can_jump: bool = true 
@@ -32,24 +36,22 @@ func _physics_process(delta: float) -> void:
 	if self.is_on_floor():
 		jump_left = jump_max
 		can_jump = true #this is useful on jump on cooldown
-		jump_control = 1.0
+		set_deferred_await(&"lock_direction", false, 0)
 	else:
+		set_deferred_await(&"lock_direction", true, jump_air_control)
 		velocity.y += get_gravity().y * mass * delta
-		jump_control = jump_air_control
+	
 	if jumping and jump_left and can_jump:
 		velocity.y = jump_velocities[jump_max - jump_left]
 		jump_left -= 1
 		wait_jump_cooldown()
 	
-	if direction and not self.is_on_floor():
-		velocity.x = move_toward(velocity.x, 0.0, .2 * delta)
-		velocity.z = move_toward(velocity.z, 0.0, .2 * delta)
-	elif direction:
+	if direction:
 		direction = direction.rotated(-fordward_reference.global_rotation.y).normalized()
 		speed = clampf(speed + accel_velocity * delta, 0.0, max_velocity)
 		velocity.x = direction.x * speed
 		velocity.z = direction.y * speed
-	elif not direction and self.is_on_floor():
+	else:
 		speed = 0.0
 		velocity.x = move_toward(velocity.x, 0.0, decel_velocity * delta)
 		velocity.z = move_toward(velocity.z, 0.0, decel_velocity * delta)
@@ -60,3 +62,7 @@ func wait_jump_cooldown() -> void:
 	can_jump = jump_on_cooldown
 	await get_tree().create_timer(jump_cooldown).timeout
 	can_jump = not jump_on_cooldown
+
+func set_deferred_await(property: StringName, value: Variant, wait_time: float) -> void:
+	await get_tree().create_timer(wait_time).timeout
+	self.set_deferred(property, value)

@@ -13,7 +13,10 @@
 axis_lock_angular_x = true
 axis_lock_angular_z = true
 script = ExtResource("1_8hnca")
+accel_time = 1.0
+decel_time = 1.0
 fordward_reference = NodePath("SpringArm3D/Camera3D")
+jump_air_control = 0.25
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1380967332]
 mesh = SubResource("CapsuleMesh_pxnnn")
